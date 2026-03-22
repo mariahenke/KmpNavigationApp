@@ -1,16 +1,17 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+1. Modelo Tradicional (Multi-Activity no Android)
+No modelo antigo do Android, cada tela funcionava como se fosse um espaço separado dentro do app. Para ir de uma tela para outra, era como sair de um ambiente e entrar em outro completamente diferente.
+O problema é que cada uma dessas telas (Activities) precisava de toda uma configuração própria, o que deixava o desenvolvimento mais trabalhoso e cheio de detalhes repetitivos.
+Além disso, esse modelo dificultava muito o reaproveitamento de código. Se você quisesse criar o mesmo app para iOS, praticamente nada do que foi feito no Android poderia ser usado — era necessário desenvolver tudo novamente do zero, seguindo outra lógica.
+ 
+  2. Modelo Moderno (Single Activity no contexto Multiplataforma)
+Já no modelo mais moderno, usando Single Activity, o app funciona como se fosse um único espaço onde o conteúdo vai mudando dinamicamente.
+Em vez de várias telas separadas, você tem uma única Activity, e o que muda são os componentes exibidos nela — como se fossem diferentes "cenários" sendo trocados rapidamente na mesma estrutura.
+A principal diferença é que o app não precisa ficar abrindo e fechando telas o tempo todo. Ele simplesmente atualiza o que está sendo exibido, o que torna tudo mais leve e organizado.
+  
+   3. Impacto no reaproveitamento de código
+Essa mudança faz uma grande diferença no desenvolvimento multiplataforma. Como a lógica da aplicação fica mais centralizada e desacoplada da estrutura de telas do sistema operacional, fica muito mais fácil compartilhar código entre Android e iOS.
+Ou seja, com o modelo moderno, você consegue reaproveitar boa parte da lógica do app, economizando tempo e esforço — algo que era bem mais difícil no modelo antigo baseado em várias Activities.
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
-
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
 
 ### Build and Run Android Application
 
